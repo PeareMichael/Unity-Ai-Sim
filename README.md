@@ -17,12 +17,12 @@ This is a foundation, not a finished autonomous AI. No LLM, learning, long-term 
 
 Target: Unity 6 (6000.0+) 3D Core project. No third-party packages required.
 
-1. Open a new Unity 6 **3D Core** project.
-2. Copy this repository's `Assets` folder into the project.
-3. In **Edit → Project Settings → Player → Other Settings**, set **Active Input Handling** to **Both** (or Input Manager). The prototype uses Unity's built-in Input Manager axes.
-4. Wait for scripts to compile.
-5. Select **World → Build First World** from the Unity menu.
-6. Open `Assets/World/Scenes/FirstWorld.unity` and press Play.
+1. Clone or download this repository.
+2. In Unity Hub, choose **Add → Add project from disk** and select the repository folder (the folder containing `Assets`, `Packages`, and `ProjectSettings`).
+3. Open it with Unity 6. The project is pinned to Unity `6000.0.0f1`; a newer Unity 6 editor may upgrade it.
+4. In **Edit → Project Settings → Player → Other Settings**, set **Active Input Handling** to **Both** (or Input Manager). The prototype uses Unity's built-in Input Manager axes.
+5. Wait for scripts to compile, then select **World → Build First World** from the Unity menu.
+6. Open `Assets/World/FirstWorld.unity` and press Play. The builder creates the scene folder automatically.
 
 ## User controls
 
