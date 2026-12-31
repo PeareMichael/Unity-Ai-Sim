@@ -87,6 +87,7 @@ namespace UnityAiSim.User
             if (GUI.RepeatButton(new Rect(18f, h - 204f, 64f, 48f), "UP")) moveUp = true; else moveUp = false;
             if (GUI.RepeatButton(new Rect(90f, h - 204f, 64f, 48f), "DOWN")) moveDown = true; else moveDown = false;
             GUI.Label(new Rect(w * 0.53f, h - 42f, w * 0.35f, 24f), "Drag right side to look");
+            GUI.Label(new Rect(w * 0.5f - 8f, h * 0.5f - 12f, 24f, 24f), "+");
         }
     }
 }
