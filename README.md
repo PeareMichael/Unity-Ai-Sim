@@ -2,7 +2,7 @@
 
 A small, technically grounded Unity world designed to grow into a shared environment where AI agents and people can eventually coexist.
 
-## First-world scope
+## Gen 1 scope
 
 - A simple 3D physics environment with a floor and movable objects.
 - The user is a **free-flying first-person camera**, not a character model.
@@ -13,30 +13,33 @@ A small, technically grounded Unity world designed to grow into a shared environ
 
 This is a foundation, not a finished autonomous AI. No LLM, learning, long-term memory, or independent decision-making is claimed.
 
-## Unity setup
+## Minimum Android device
 
-Target: Unity 6 (6000.0+) 3D Core project. No third-party packages required.
+**Sony Xperia L3 — Android 8.1 (API 27).** The Android build helper configures API 27 minimum, ARMv7 + ARM64, Gamma colour space and OpenGL ES 3.0. Keep geometry and physics lightweight.
+
+## Open and build
 
 1. Clone or download this repository.
-2. In Unity Hub, choose **Add → Add project from disk** and select the repository folder (the folder containing `Assets`, `Packages`, and `ProjectSettings`).
-3. Open it with Unity 6. The project is pinned to Unity `6000.0.0f1`; a newer Unity 6 editor may upgrade it.
-4. In **Edit → Project Settings → Player → Other Settings**, set **Active Input Handling** to **Both** (or Input Manager). The prototype uses Unity's built-in Input Manager axes.
-5. Wait for scripts to compile, then select **World → Build First World** from the Unity menu.
-6. Open `Assets/World/FirstWorld.unity` and press Play. The builder creates the scene folder automatically.
+2. In Unity Hub, choose **Add → Add project from disk** and select the repository folder.
+3. Open with Unity 6. The project is pinned to Unity `6000.0.0f1`; a newer Unity 6 editor may upgrade it.
+4. Wait for scripts to compile.
+5. Select **World → Build First World** to generate `Assets/World/FirstWorld.unity`.
+6. To build for the Xperia L3, select **World → Build Xperia L3 Android APK**. Unity creates `Build/Android/UnityAiSim-Gen1.apk`.
+7. Transfer the APK to the phone and install it. Android may ask you to allow installation from the file manager used.
 
-## User controls
+The APK must be built by Unity Editor on a supported desktop computer. This repository update does not itself contain a compiled APK.
 
-- WASD: fly horizontally
-- Space / Left Ctrl: fly up / down
-- Mouse: look
-- Shift: move faster
-- E: pick up / drop the object under the centre reticle
-- Q: throw a held object
-- Left mouse: physically nudge the object under the reticle
-- Escape: release mouse cursor; click to lock it again
+## Touch controls
 
-The user camera is intentionally free-flying: no player body, animation, or character controller.
+- Left lower joystick area: fly horizontally (forward/back and strafe).
+- Drag the right side: look around.
+- UP / DOWN: fly vertically.
+- GRAB / DROP: pick up or release the object under the centre reticle.
+- THROW: throw the held object.
+- NUDGE: physically push the object under the centre reticle.
+
+Desktop controls remain available: WASD, Space/Ctrl, mouse look, E grab/drop, Q throw, and left-click nudge.
 
 ## Architecture
 
-See [docs/FOUNDATION_AND_GROWTH.md](docs/FOUNDATION_AND_GROWTH.md). The key boundaries are world state, physical entities, agent embodiment/perception, and the user's camera/controller. The user's view never becomes the AI's sensory input.
+See [docs/FOUNDATION_AND_GROWTH.md](docs/FOUNDATION_AND_GROWTH.md). The user's view never becomes the AI's sensory input.
