@@ -1,4 +1,5 @@
 #if UNITY_EDITOR
+using System.IO;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
@@ -61,6 +62,8 @@ namespace UnityAiSim.Editor
             light.intensity = 1.15f;
             lightObject.transform.rotation = Quaternion.Euler(48f, -28f, 0f);
 
+            Directory.CreateDirectory("Assets/World");
+            AssetDatabase.Refresh();
             EditorSceneManager.SaveScene(scene, "Assets/World/FirstWorld.unity");
             AssetDatabase.SaveAssets();
             EditorUtility.DisplayDialog("First World", "Created Assets/World/FirstWorld.unity. Press Play. You are a free-flying camera; the AI is a simple stick figure.", "OK");
