@@ -49,7 +49,7 @@ namespace UnityAiSim.User
                 if (touch.fingerId == moveFinger)
                 {
                     moveFound = true;
-                    Vector2 origin = new Vector2(Screen.width * 0.115f, Screen.height * 0.115f);
+                    Vector2 origin = new Vector2(Screen.width * 0.115f, Screen.height * 0.233f);
                     Vector2 current = touch.position;
                     Vector2 delta = new Vector2(current.x - origin.x, current.y - origin.y);
                     moveVector = Vector2.ClampMagnitude(new Vector2(delta.x, delta.y) / JoystickRadius, 1f);
