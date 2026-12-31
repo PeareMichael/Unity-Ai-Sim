@@ -39,9 +39,12 @@ namespace UnityAiSim.User
             else if (Cursor.lockState == CursorLockMode.Locked) Look(Input.GetAxis("Mouse X"), Input.GetAxis("Mouse Y"), lookSensitivity);
 
             Move();
-            if (Input.GetKeyDown(KeyCode.E) || (mobile != null && mobile.ConsumeGrab())) TogglePickup();
-            if (Input.GetKeyDown(KeyCode.Q) || (mobile != null && mobile.ConsumeThrow())) ThrowHeld();
-            if ((Input.GetMouseButtonDown(0) && Cursor.lockState == CursorLockMode.Locked || mobile != null && mobile.ConsumeNudge()) && heldBody == null) Nudge();
+            bool touchGrab = mobile != null && mobile.ConsumeGrab();
+            bool touchThrow = mobile != null && mobile.ConsumeThrow();
+            bool touchNudge = mobile != null && mobile.ConsumeNudge();
+            if (Input.GetKeyDown(KeyCode.E) || touchGrab) TogglePickup();
+            if (Input.GetKeyDown(KeyCode.Q) || touchThrow) ThrowHeld();
+            if ((Input.GetMouseButtonDown(0) && Cursor.lockState == CursorLockMode.Locked || touchNudge) && heldBody == null) Nudge();
         }
 
         private void Look(float yawInput, float pitchInput, float sensitivity)
