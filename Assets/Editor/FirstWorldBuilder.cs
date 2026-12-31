@@ -54,6 +54,7 @@ namespace UnityAiSim.Editor
             var userCamera = userCameraObject.AddComponent<Camera>();
             userCamera.tag = "MainCamera";
             userCameraObject.AddComponent<AudioListener>();
+            userCameraObject.AddComponent<MobileTouchControls>();
             userCameraObject.AddComponent<WorldCameraController>();
 
             var lightObject = new GameObject("Sun");
@@ -66,7 +67,7 @@ namespace UnityAiSim.Editor
             AssetDatabase.Refresh();
             EditorSceneManager.SaveScene(scene, "Assets/World/FirstWorld.unity");
             AssetDatabase.SaveAssets();
-            EditorUtility.DisplayDialog("First World", "Created Assets/World/FirstWorld.unity. Press Play. You are a free-flying camera; the AI is a simple stick figure.", "OK");
+            EditorUtility.DisplayDialog("First World", "Created Assets/World/FirstWorld.unity. Press Play. On Android use the on-screen controls; on desktop use keyboard and mouse.", "OK");
         }
 
         private static void BuildStickFigure(Transform root)
