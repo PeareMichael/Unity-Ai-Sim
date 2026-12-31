@@ -49,7 +49,7 @@ namespace UnityAiSim.User
                 if (touch.fingerId == moveFinger)
                 {
                     moveFound = true;
-                    Vector2 origin = new Vector2(Screen.width * 0.19f, Screen.height * 0.19f);
+                    Vector2 origin = new Vector2(Screen.width * 0.115f, Screen.height * 0.115f);
                     Vector2 current = touch.position;
                     Vector2 delta = new Vector2(current.x - origin.x, current.y - origin.y);
                     moveVector = Vector2.ClampMagnitude(new Vector2(delta.x, delta.y) / JoystickRadius, 1f);
@@ -84,8 +84,8 @@ namespace UnityAiSim.User
             if (GUI.Button(new Rect(right, h - 64f, buttonW, buttonH), "GRAB / DROP")) grabPressed = true;
             if (GUI.Button(new Rect(right - buttonW - 10f, h - 64f, buttonW, buttonH), "THROW")) throwPressed = true;
             if (GUI.Button(new Rect(right, h - 120f, buttonW, buttonH), "NUDGE")) nudgePressed = true;
-            if (GUI.Button(new Rect(18f, h - 204f, 64f, 48f), "UP")) moveUp = true; else moveUp = false;
-            if (GUI.Button(new Rect(90f, h - 204f, 64f, 48f), "DOWN")) moveDown = true; else moveDown = false;
+            if (GUI.RepeatButton(new Rect(18f, h - 204f, 64f, 48f), "UP")) moveUp = true; else moveUp = false;
+            if (GUI.RepeatButton(new Rect(90f, h - 204f, 64f, 48f), "DOWN")) moveDown = true; else moveDown = false;
             GUI.Label(new Rect(w * 0.53f, h - 42f, w * 0.35f, 24f), "Drag right side to look");
         }
     }
