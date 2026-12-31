@@ -70,7 +70,6 @@ namespace UnityAiSim.User
 
         private void OnGUI()
         {
-            if (Event.current.type != EventType.Repaint && Event.current.type != EventType.Layout) return;
             float h = Screen.height;
             float w = Screen.width;
             GUI.color = new Color(1f, 1f, 1f, 0.65f);
