@@ -30,7 +30,15 @@ namespace UnityAiSim.Editor
             var agentRoot = new GameObject("AI Agent — Stick Figure");
             agentRoot.transform.position = new Vector3(0f, 0f, -2f);
             BuildStickFigure(agentRoot.transform);
-            var sensor = agentRoot.AddComponent<AgentPerception>();
+            var agentCollider = agentRoot.AddComponent<CapsuleCollider>();
+            agentCollider.center = new Vector3(0f, 0.9f, 0f);
+            agentCollider.height = 1.8f;
+            agentCollider.radius = 0.28f;
+            var agentBody = agentRoot.AddComponent<Rigidbody>();
+            agentBody.mass = 70f;
+            agentBody.constraints = RigidbodyConstraints.FreezeRotation;
+            agentBody.interpolation = RigidbodyInterpolation.Interpolate;
+            agentRoot.AddComponent<AgentPerception>();
             var agent = agentRoot.AddComponent<SimulatedAgent>();
             var agentEntity = agentRoot.AddComponent<WorldEntity>();
             agentEntity.Configure("agent-001", "AI Agent", "agent");
