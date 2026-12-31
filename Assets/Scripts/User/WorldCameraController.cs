@@ -18,34 +18,51 @@ namespace UnityAiSim.User
 
         private Rigidbody heldBody;
         private float pitch;
+        private MobileTouchControls mobile;
 
-        private void Start() { LockCursor(); }
+        private void Start()
+        {
+            mobile = GetComponent<MobileTouchControls>();
+            if (Application.isMobilePlatform) { Cursor.lockState = CursorLockMode.None; Cursor.visible = true; }
+            else LockCursor();
+        }
 
         private void Update()
         {
             if (Input.GetKeyDown(KeyCode.Escape)) Cursor.lockState = CursorLockMode.None;
-            if (Input.GetMouseButtonDown(0) && Cursor.lockState != CursorLockMode.Locked) LockCursor();
-            if (Cursor.lockState == CursorLockMode.Locked) Look();
+            if (!Application.isMobilePlatform && Input.GetMouseButtonDown(0) && Cursor.lockState != CursorLockMode.Locked) LockCursor();
+            if (Application.isMobilePlatform)
+            {
+                Vector2 touchLook = mobile != null ? mobile.ConsumeLookDelta() : Vector2.zero;
+                Look(touchLook.x, touchLook.y, 1f);
+            }
+            else if (Cursor.lockState == CursorLockMode.Locked) Look(Input.GetAxis("Mouse X"), Input.GetAxis("Mouse Y"), lookSensitivity);
 
             Move();
-            if (Input.GetKeyDown(KeyCode.E)) TogglePickup();
-            if (Input.GetKeyDown(KeyCode.Q)) ThrowHeld();
-            if (Input.GetMouseButtonDown(0) && Cursor.lockState == CursorLockMode.Locked && heldBody == null) Nudge();
+            bool touchGrab = mobile != null && mobile.ConsumeGrab();
+            bool touchThrow = mobile != null && mobile.ConsumeThrow();
+            bool touchNudge = mobile != null && mobile.ConsumeNudge();
+            if (Input.GetKeyDown(KeyCode.E) || touchGrab) TogglePickup();
+            if (Input.GetKeyDown(KeyCode.Q) || touchThrow) ThrowHeld();
+            if ((Input.GetMouseButtonDown(0) && Cursor.lockState == CursorLockMode.Locked || touchNudge) && heldBody == null) Nudge();
         }
 
-        private void Look()
+        private void Look(float yawInput, float pitchInput, float sensitivity)
         {
-            float yaw = Input.GetAxis("Mouse X") * lookSensitivity;
-            pitch = Mathf.Clamp(pitch - Input.GetAxis("Mouse Y") * lookSensitivity, -85f, 85f);
+            float yaw = yawInput * sensitivity;
+            pitch = Mathf.Clamp(pitch - pitchInput * sensitivity, -85f, 85f);
             transform.rotation = Quaternion.Euler(pitch, transform.eulerAngles.y + yaw, 0f);
         }
 
         private void Move()
         {
             float speed = moveSpeed * (Input.GetKey(KeyCode.LeftShift) ? fastMultiplier : 1f);
-            Vector3 planar = transform.forward * Input.GetAxisRaw("Vertical") + transform.right * Input.GetAxisRaw("Horizontal");
-            Vector3 vertical = Vector3.up * ((Input.GetKey(KeyCode.Space) ? 1f : 0f) - (Input.GetKey(KeyCode.LeftControl) ? 1f : 0f));
-            transform.position += (planar + vertical).normalized * speed * Time.unscaledDeltaTime;
+            Vector2 mobileMove = mobile != null ? mobile.MoveVector : Vector2.zero;
+            Vector3 planar = transform.forward * (Input.GetAxisRaw("Vertical") + mobileMove.y)
+                           + transform.right * (Input.GetAxisRaw("Horizontal") + mobileMove.x);
+            float mobileVertical = mobile != null ? mobile.VerticalInput : 0f;
+            Vector3 vertical = Vector3.up * ((Input.GetKey(KeyCode.Space) ? 1f : 0f) - (Input.GetKey(KeyCode.LeftControl) ? 1f : 0f) + mobileVertical);
+            transform.position += Vector3.ClampMagnitude(planar + vertical, 1f) * speed * Time.unscaledDeltaTime;
         }
 
         private void TogglePickup()
@@ -97,6 +114,7 @@ namespace UnityAiSim.User
 
         private void OnGUI()
         {
+            if (Application.isMobilePlatform) return;
             GUI.Label(new Rect(16, 14, 500, 24), "WASD move | Space/Ctrl up/down | Shift faster | E grab/drop | Q throw | Click nudge | Esc unlock");
             GUI.Label(new Rect(Screen.width / 2f - 4f, Screen.height / 2f - 10f, 20f, 20f), "+");
         }
